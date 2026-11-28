@@ -1,13 +1,14 @@
-# 自定义直连地址
+# 自定义直连域名列表（供 Shadowrocket 等客户端使用；Clash/Mihomo 已统一使用 my_DIRECT.yaml）
 
-# 机场
+# 机场订阅与官网
 DOMAIN-SUFFIX,puffedulink.com
 DOMAIN-SUFFIX,hitun.io
+DOMAIN-SUFFIX,todust.cc
+DOMAIN-SUFFIX,ccwu.cc
 
+# 个人常用直连
 DOMAIN-KEYWORD,duolingo
 DOMAIN-KEYWORD,yfamilys
-
-DOMAIN-SUFFIX,sub.main.hitun.io
 DOMAIN-SUFFIX,ip.sb
 DOMAIN-SUFFIX,open.cd
 DOMAIN-SUFFIX,cmcc.wifi
@@ -20,30 +21,25 @@ DOMAIN-SUFFIX,msftncsi.com
 DOMAIN-SUFFIX,mapbox.cn
 DOMAIN-SUFFIX,mapbox.com
 DOMAIN-SUFFIX,openxlab.org.cn
+DOMAIN-SUFFIX,jsdelivr.net
 
-# huggingface
+# Hugging Face 直连下载节点
 # DOMAIN-SUFFIX,huggingface.co
 DOMAIN-SUFFIX,cas-bridge.xethub.hf.co
 
 # Cloudflare Tunnels
 DOMAIN-SUFFIX,argotunnel.com
-DOMAIN-KEYWORD,argotunnel
-DOMAIN-KEYWORD,region1.v2.argotunnel.com
-DOMAIN-KEYWORD,region2.v2.argotunnel.com
-DOMAIN-KEYWORD,cftunnel.com
+DOMAIN-SUFFIX,cftunnel.com
+DOMAIN-SUFFIX,trycloudflare.com
 DOMAIN,api.cloudflare.com
 DOMAIN,login.cloudflare.com
-DOMAIN-SUFFIX,trycloudflare.com
 
-# VPS
+# 个人 VPS
 DOMAIN-SUFFIX,bwg.8109.uk
-SRC-IP-CIDR,45.62.111.5/32
+IP-CIDR,45.62.111.5/32,no-resolve
 
-# local
-SRC-IP-CIDR,192.168.11.100/32
-# SRC-IP-CIDR,192.168.11.44/32
-PROCESS-NAME,tailscaled
-DOMAIN-KEYWORD,tailscale
-DOMAIN-SUFFIX,jsdelivr.net
-DST-PORT,54312
-DST-PORT,36750
+# Tailscale
+DOMAIN-SUFFIX,ts.net
+DOMAIN-SUFFIX,tailscale.com
+DOMAIN-SUFFIX,tailscale.io
+IP-CIDR,100.64.0.0/10,no-resolve
