@@ -4,6 +4,8 @@ payload:
   - IP-CIDR,45.62.111.5/32,no-resolve
   # 局域网 NAS 直连（如需让 NAS 仅直连机场而其他流量走代理，可注释本行，机场域名已由下方规则覆盖）
   - SRC-IP-CIDR,192.168.11.100/32
+  # 软路由 Sub2Store 容器独立子网固定 IP 全直连（防止机场禁止翻墙订阅）
+  - SRC-IP-CIDR,172.20.0.10/32
   # Tailscale 内网网段直连
   - IP-CIDR,100.64.0.0/10,no-resolve
   # 自定义直连目标端口
