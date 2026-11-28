@@ -1,8 +1,7 @@
 payload:
   # ==================== 个人 IP / 源IP / 端口直连 ====================
-  # 个人 VPS 目标 IP 直连（已修正原 SRC-IP-CIDR 方向错误）
+  - DOMAIN-SUFFIX,bwg.8109.uk
   - IP-CIDR,45.62.111.5/32,no-resolve
-  # 局域网 NAS 直连（如需让 NAS 仅直连机场而其他流量走代理，可注释本行，机场域名已由下方规则覆盖）
   - SRC-IP-CIDR,192.168.11.100/32
   # Tailscale 内网网段直连
   - IP-CIDR,100.64.0.0/10,no-resolve
@@ -43,9 +42,6 @@ payload:
   - DOMAIN-SUFFIX,trycloudflare.com
   - DOMAIN,api.cloudflare.com
   - DOMAIN,login.cloudflare.com
-
-  # ==================== 个人 VPS 域名 ====================
-  - DOMAIN-SUFFIX,bwg.8109.uk
 
   # ==================== Tailscale 域名 ====================
   - DOMAIN-SUFFIX,ts.net
