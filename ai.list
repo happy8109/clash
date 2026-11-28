@@ -5,13 +5,15 @@ DOMAIN-SUFFIX,cursorapi.com
 DOMAIN-SUFFIX,cursor.com
 DOMAIN-SUFFIX,workos.com
 
-#Antigravity
-DOMAIN-SUFFIX,com.google.antigravity
-DOMAIN-SUFFIX,com.google.antigravity.helper
+# Antigravity & Google AI API（已移除无效的 macOS Bundle ID）
 DOMAIN-SUFFIX,antigravity-unleash.goog
 DOMAIN-KEYWORD,antigravity
+DOMAIN-SUFFIX,cloudcode-pa.googleapis.com
+DOMAIN,aicode.googleapis.com
+DOMAIN-SUFFIX,generativelanguage.googleapis.com
 
-#NVIDIA
+# NVIDIA
 DOMAIN-SUFFIX,api.nvidia.com
 
+# Perplexity
 DOMAIN-KEYWORD,perplexity
