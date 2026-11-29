@@ -31,8 +31,6 @@ DOMAIN-SUFFIX,cas-bridge.xethub.hf.co
 DOMAIN-SUFFIX,argotunnel.com
 DOMAIN-SUFFIX,cftunnel.com
 DOMAIN-SUFFIX,trycloudflare.com
-DOMAIN,api.cloudflare.com
-DOMAIN,login.cloudflare.com
 
 # 个人 VPS
 DOMAIN-SUFFIX,bwg.8109.uk
