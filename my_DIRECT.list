@@ -32,8 +32,8 @@ DOMAIN-SUFFIX,argotunnel.com
 DOMAIN-SUFFIX,cftunnel.com
 DOMAIN-SUFFIX,trycloudflare.com
 
-# 个人 VPS
-DOMAIN-SUFFIX,bwg.8109.uk
+# 个人 VPS 与个人域名
+DOMAIN-SUFFIX,8109.uk
 IP-CIDR,45.62.111.5/32,no-resolve
 
 # Tailscale
