@@ -1,11 +1,14 @@
 # 自定义代理地址
 
+# Telegram
 DOMAIN-SUFFIX,combot.org
-DOMAIN-SUFFIX,vercel.app
-DOMAIN-SUFFIX,netlify.app
-DOMAIN-SUFFIX,pages.dev
-DOMAIN-SUFFIX,workers.dev
 DOMAIN-SUFFIX,usercontent.dev
 DOMAIN-SUFFIX,ton.org
 DOMAIN-SUFFIX,tonapi.io
 DOMAIN-SUFFIX,fragment.com
+
+# Mini VPS
+DOMAIN-SUFFIX,vercel.app
+DOMAIN-SUFFIX,netlify.app
+DOMAIN-SUFFIX,pages.dev
+DOMAIN-SUFFIX,workers.dev
