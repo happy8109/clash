@@ -281,7 +281,7 @@ rule-providers!:
     behavior: classical
     format: text
     url: https://raw.githubusercontent.com/happy8109/clash/refs/heads/main/my_REJECT.list
-    interval: 86400
+    interval: 3600
   AWAvenue-Ads-Rule-Clash:
     type: http
     behavior: domain
@@ -299,25 +299,25 @@ rule-providers!:
     behavior: classical
     format: text
     url: https://raw.githubusercontent.com/happy8109/clash/refs/heads/main/my_DIRECT.list
-    interval: 86400
+    interval: 3600
   work_RULES:
     type: http
     behavior: classical
     format: text
     url: https://raw.githubusercontent.com/happy8109/clash/refs/heads/main/work_RULES.list
-    interval: 86400
+    interval: 3600
   HK:
     type: http
     behavior: classical
     format: text
     url: https://raw.githubusercontent.com/happy8109/clash/refs/heads/main/HK.list
-    interval: 86400
+    interval: 3600
   my_RULES:
     type: http
     behavior: classical
     format: text
     url: https://raw.githubusercontent.com/happy8109/clash/refs/heads/main/my_RULES.list
-    interval: 86400
+    interval: 3600
   Steam_CDN_Domain:
     type: http
     behavior: domain
@@ -335,7 +335,7 @@ rule-providers!:
     behavior: classical
     format: text
     url: https://raw.githubusercontent.com/happy8109/clash/refs/heads/main/ai.list
-    interval: 86400
+    interval: 3600
   docker:
     type: http
     behavior: domain
@@ -365,7 +365,7 @@ rule-providers!:
     behavior: classical
     format: text
     url: https://raw.githubusercontent.com/happy8109/clash/refs/heads/main/Bitcoin.list
-    interval: 86400
+    interval: 3600
   category-cryptocurrency:
     type: http
     behavior: domain

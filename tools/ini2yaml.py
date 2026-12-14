@@ -34,7 +34,7 @@ def parse_remote_spec(spec: str) -> tuple[str, str, int]:
         behavior = "classical"
         rest = spec
 
-    interval = 86400
+    interval = 3600
     url = rest
     if "," in rest:
         maybe_url, maybe_interval = rest.rsplit(",", 1)
@@ -312,14 +312,35 @@ def render_yaml(
     proxy_groups: list[dict],
     providers: dict[str, dict],
     rules: list[str],
+    mode: str = "override",
 ) -> str:
-    """Render Clash Party YAML override content."""
-    lines = [
-        f"# Auto-generated from {source_name} by tools/ini2yaml.py for Clash Party YAML override.",
-        "# Do not edit manually; update office.ini instead.",
-        "",
-        "proxy-groups!:",
-    ]
+    """Render Clash Party override or standard Mihomo YAML content."""
+    if mode == "mihomo":
+        lines = [
+            f"# Auto-generated from {source_name} by tools/ini2yaml.py (Standard Mihomo template for Sub-Store / OpenClash).",
+            f"# Do not edit manually; update {source_name} instead.",
+            "",
+            "mixed-port: 7890",
+            "allow-lan: true",
+            "mode: rule",
+            "log-level: info",
+            "ipv6: false",
+            "geodata-mode: true",
+            "proxies: []",
+            "",
+            "proxy-groups:",
+        ]
+        providers_key = "rule-providers:"
+        rules_key = "rules:"
+    else:
+        lines = [
+            f"# Auto-generated from {source_name} by tools/ini2yaml.py for Clash Party YAML override.",
+            f"# Do not edit manually; update {source_name} instead.",
+            "",
+            "proxy-groups!:",
+        ]
+        providers_key = "rule-providers!:"
+        rules_key = "rules!:"
 
     for group in proxy_groups:
         lines.append(f"  - name: {yaml_scalar(group['name'])}")
@@ -343,7 +364,7 @@ def render_yaml(
         if "tolerance" in group:
             lines.append(f"    tolerance: {yaml_scalar(group['tolerance'])}")
 
-    lines.extend(["", "rule-providers!:"])
+    lines.extend(["", providers_key])
     for name, cfg in providers.items():
         lines.append(f"  {yaml_scalar(name)}:")
         lines.append(f"    type: {yaml_scalar(cfg['type'])}")
@@ -352,7 +373,7 @@ def render_yaml(
         lines.append(f"    url: {yaml_scalar(cfg['url'])}")
         lines.append(f"    interval: {yaml_scalar(cfg['interval'])}")
 
-    lines.extend(["", "rules!:"])
+    lines.extend(["", rules_key])
     for rule in rules:
         lines.append(f"  - {yaml_scalar(rule)}")
 
@@ -363,6 +384,12 @@ def render_yaml(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Convert a Subconverter .ini file to a Clash Party YAML override."
+    )
+    parser.add_argument(
+        "--mode",
+        choices=["override", "mihomo"],
+        default="override",
+        help="Output format: 'override' (Clash Party ! keys) or 'mihomo' (standard Mihomo template)",
     )
     parser.add_argument(
         "input_ini",
@@ -383,7 +410,7 @@ def main(argv: list[str] | None = None) -> int:
 
     proxy_groups, providers, rules = parse_ini(input_path)
     validate_config(proxy_groups, providers, rules)
-    rendered = render_yaml(input_path.name, proxy_groups, providers, rules)
+    rendered = render_yaml(input_path.name, proxy_groups, providers, rules, mode=args.mode)
 
     with output_path.open("w", encoding="utf-8", newline="\n") as fh:
         fh.write(rendered)

@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - office.ini
+      - home.ini
       - tools/ini2yaml.py
       - .github/workflows/sync-clash-party.yml
   workflow_dispatch:
@@ -25,17 +26,21 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Convert office.ini to office.yaml
-        run: python tools/ini2yaml.py office.ini office.yaml
-
-      - name: Commit and push updated office.yaml
+      - name: Convert office.ini and home.ini to YAML configs
         run: |
-          if git diff --quiet office.yaml; then
-            echo "office.yaml is already up to date."
+          python tools/ini2yaml.py --mode override office.ini office.yaml
+          python tools/ini2yaml.py --mode mihomo office.ini office-mihomo.yaml
+          python tools/ini2yaml.py --mode override home.ini home.yaml
+          python tools/ini2yaml.py --mode mihomo home.ini home-mihomo.yaml
+
+      - name: Commit and push updated YAML configs
+        run: |
+          if [ -z "$(git status --porcelain office.yaml office-mihomo.yaml home.yaml home-mihomo.yaml)" ]; then
+            echo "All YAML configs are already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add office.yaml
-          git commit -m "chore: auto-sync office.yaml from office.ini [skip ci]"
+          git add office.yaml office-mihomo.yaml home.yaml home-mihomo.yaml
+          git commit -m "chore: auto-sync YAML configs from ini [skip ci]"
           git push
