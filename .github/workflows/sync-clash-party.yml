@@ -1,4 +1,9 @@
-name: Sync Clash Party YAML
+name: Sync Clash YAML (INI → YAML)
+
+run-name: >-
+  ${{ github.event_name == 'workflow_dispatch'
+      && format('🖐️ [手动触发] 同步 Clash YAML{0}', inputs.reason != '' && format(' - {0}', inputs.reason) || '')
+      || format('🤖 [自动触发] {0}', github.event.head_commit.message) }}
 
 on:
   push:
@@ -10,6 +15,12 @@ on:
       - tools/ini2yaml.py
       - .github/workflows/sync-clash-party.yml
   workflow_dispatch:
+    inputs:
+      reason:
+        description: '🖐️ 手动触发备注（仅修改 *.list 碎片规则时无需触发，客户端会自动热更新）'
+        required: false
+        default: '手动同步 office / home YAML'
+        type: string
 
 permissions:
   contents: write
@@ -37,6 +48,11 @@ jobs:
         run: |
           if [ -z "$(git status --porcelain office.yaml office-mihomo.yaml home.yaml home-mihomo.yaml)" ]; then
             echo "All YAML configs are already up to date."
+            {
+              echo "### ✅ 同步完成（无文件变更）"
+              echo "- **触发方式**：\`${{ github.event_name == 'workflow_dispatch' && '🖐️ 手动触发 (workflow_dispatch)' || '🤖 自动触发 (push)' }}\`"
+              echo "- **说明**：4 份 YAML 已是最新；若仅修改了 \`*.list\` 规则碎片，OpenClash / Clash Party 会每小时自动热更新，无需触发 Actions。"
+            } >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -44,3 +60,7 @@ jobs:
           git add office.yaml office-mihomo.yaml home.yaml home-mihomo.yaml
           git commit -m "chore: auto-sync YAML configs from ini [skip ci]"
           git push
+          {
+            echo "### ✅ 同步完成（已更新 YAML 并推送）"
+            echo "- **触发方式**：\`${{ github.event_name == 'workflow_dispatch' && '🖐️ 手动触发 (workflow_dispatch)' || '🤖 自动触发 (push)' }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
