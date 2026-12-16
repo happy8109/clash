@@ -5,8 +5,6 @@ DOMAIN-SUFFIX,chinamobile.com
 DOMAIN-SUFFIX,chinamobiledevice.com
 
 # ISP
-DOMAIN-SUFFIX,feedbackws.fe.apple-dns.cn
-DOMAIN-SUFFIX,securemetrics.apple.com.cn
 DOMAIN-SUFFIX,feedbackws.icloud.com.cn
 DOMAIN-SUFFIX,smetrics.samsung.com.cn
 DOMAIN-SUFFIX,vhs.wwstat.com.eo.unicomcdn.com.cn
@@ -57,20 +55,6 @@ DOMAIN-SUFFIX,metric.account-samsung.com
 DOMAIN-SUFFIX,eap-log-in.allawnos.com
 DOMAIN-SUFFIX,eap-log-ru.allawnos.com
 DOMAIN-SUFFIX,eap-log-sg.allawnos.com
-DOMAIN-SUFFIX,ads.apple.com
-DOMAIN-SUFFIX,books-analytics-events.apple.com
-DOMAIN-SUFFIX,cstat.apple.com
-DOMAIN-SUFFIX,cstat-origin.apple.com
-DOMAIN-SUFFIX,databeacon.apple.com
-DOMAIN-SUFFIX,datacollection.apple.com
-DOMAIN-SUFFIX,aios-otel-collector.g.apple.com
-DOMAIN-SUFFIX,metrics.apple.com
-DOMAIN-SUFFIX,notes-analytics-events.apple.com
-DOMAIN-SUFFIX,prd-usw2-requestattribution-iad.apple.com
-DOMAIN-SUFFIX,securemetrics.apple.com
-DOMAIN-SUFFIX,stocks-analytics-events.apple.com
-DOMAIN-SUFFIX,supportmetrics.apple.com
-DOMAIN-SUFFIX,cstat.cdn-apple.com
 DOMAIN-SUFFIX,log-eap.coloros.com
 DOMAIN-SUFFIX,log-eap-in.coloros.com
 DOMAIN-SUFFIX,log-eap-sg.coloros.com
@@ -339,12 +323,6 @@ DOMAIN-SUFFIX,mon.zijieapi.com
 DOMAIN-SUFFIX,trackercollect.ddxq.mobi
 DOMAIN-SUFFIX,trackerfeed.ddxq.mobi
 DOMAIN-SUFFIX,samsungcard.data.adobedc.net
-DOMAIN-SUFFIX,feedbackws.fe.apple-dns.net
-DOMAIN-SUFFIX,feedbackws.fe2.apple-dns.net
-DOMAIN-SUFFIX,books-analytics-events.news.apple-dns.net
-DOMAIN-SUFFIX,notes-analytics-events.news.apple-dns.net
-DOMAIN-SUFFIX,stocks-analytics-events.news.apple-dns.net
-DOMAIN-SUFFIX,cstat.apple.com.edgesuite.net
 DOMAIN-SUFFIX,mistat.india.xiaomi.com.edgesuite.net
 DOMAIN-SUFFIX,ad.intl.xiaomi.com.edgesuite.net
 DOMAIN-SUFFIX,mistat.intl.xiaomi.com.edgesuite.net
