@@ -5,7 +5,6 @@ DOMAIN-SUFFIX,chinamobile.com
 DOMAIN-SUFFIX,chinamobiledevice.com
 
 # ISP
-DOMAIN-SUFFIX,feedbackws.icloud.com.cn
 DOMAIN-SUFFIX,smetrics.samsung.com.cn
 DOMAIN-SUFFIX,vhs.wwstat.com.eo.unicomcdn.com.cn
 DOMAIN-SUFFIX,adlog.vivo.com.cn
@@ -156,9 +155,6 @@ DOMAIN-SUFFIX,log-drru.platform.hihonorcloud.com
 DOMAIN-SUFFIX,tracking-data.platform.hihonorcloud.com
 DOMAIN-SUFFIX,tracking-data-drru.platform.hihonorcloud.com
 DOMAIN-SUFFIX,nebula-collector.huawei.com
-DOMAIN-SUFFIX,acfeedbackws.icloud.com
-DOMAIN-SUFFIX,feedbackws.icloud.com
-DOMAIN-SUFFIX,metrics.icloud.com
 DOMAIN-SUFFIX,ad.intl.xiaomi.com.mgslb.com
 DOMAIN-SUFFIX,mistat.xiaomi.com.mgslb.com
 DOMAIN-SUFFIX,ad.mi.com
