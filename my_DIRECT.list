@@ -38,6 +38,5 @@ IP-CIDR,45.62.111.5/32,no-resolve
 
 # Tailscale
 DOMAIN-SUFFIX,ts.net
-DOMAIN-SUFFIX,tailscale.com
 DOMAIN-SUFFIX,tailscale.io
 IP-CIDR,100.64.0.0/10,no-resolve
