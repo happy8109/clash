@@ -417,10 +417,13 @@ rules!:
   - GEOIP,private,🎯 全球直连,no-resolve
   - IP-CIDR,45.62.111.5/32,🎯 全球直连,no-resolve
   - IP-CIDR,100.64.0.0/10,🎯 全球直连,no-resolve
+  - DST-PORT,41641,🎯 全球直连
+  - DST-PORT,3478,🎯 全球直连
   - RULE-SET,my_DIRECT,🎯 全球直连
   - RULE-SET,work_RULES,👮 Work
   - RULE-SET,HK,🇭🇰 香港节点
   - RULE-SET,my_RULES,♻️ 自动选择
+  - DOMAIN-SUFFIX,tailscale.com,♻️ 自动选择
   - GEOSITE,google-cn,🎯 全球直连
   - GEOSITE,category-games@cn,🎯 全球直连
   - RULE-SET,Steam_CDN_Domain,🎯 全球直连
