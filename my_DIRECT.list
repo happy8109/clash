@@ -21,7 +21,6 @@ DOMAIN-SUFFIX,msftncsi.com
 DOMAIN-SUFFIX,mapbox.cn
 DOMAIN-SUFFIX,mapbox.com
 DOMAIN-SUFFIX,openxlab.org.cn
-DOMAIN-SUFFIX,jsdelivr.net
 
 # Hugging Face 直连下载节点
 # DOMAIN-SUFFIX,huggingface.co
