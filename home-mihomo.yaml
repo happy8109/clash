@@ -287,6 +287,12 @@ rule-providers:
     format: mrs
     url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ads-all.mrs
     interval: 28800
+  docker:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/docker.mrs
+    interval: 28800
   my_DIRECT:
     type: http
     behavior: classical
@@ -329,12 +335,6 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/happy8109/clash/refs/heads/main/ai.list
     interval: 3600
-  docker:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/docker.mrs
-    interval: 28800
   npmjs:
     type: http
     behavior: domain
@@ -415,6 +415,11 @@ rules:
   - GEOSITE,private,🎯 全球直连
   - GEOIP,private,🎯 全球直连,no-resolve
   - IP-CIDR,45.62.111.5/32,🎯 全球直连,no-resolve
+  - RULE-SET,docker,🖥 Dev
+  - DOMAIN-SUFFIX,ghcr.io,🖥 Dev
+  - DOMAIN-SUFFIX,lscr.io,🖥 Dev
+  - DOMAIN-SUFFIX,quay.io,🖥 Dev
+  - DOMAIN-SUFFIX,gcr.io,🖥 Dev
   - SRC-IP-CIDR,192.168.11.100/32,🎯 全球直连
   - IP-CIDR,100.64.0.0/10,🎯 全球直连,no-resolve
   - DST-PORT,41641,🎯 全球直连
@@ -436,7 +441,6 @@ rules:
   - GEOSITE,category-ai-!cn,🤖 AI服务
   - RULE-SET,ai,🤖 AI服务
   - GEOSITE,github,🐙 GitHub
-  - RULE-SET,docker,🖥 Dev
   - RULE-SET,npmjs,🖥 Dev
   - RULE-SET,ubuntu,🖥 Dev
   - GEOSITE,cloudflare,🖥 Dev
