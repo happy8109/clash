@@ -52,6 +52,7 @@ proxy-groups:
       - 🇯🇵 日本节点
       - 🇹🇼 台湾节点
       - 🇰🇷 韩国节点
+      - 🇮🇳 印度节点
   - name: 💰 Bitcoin
     type: select
     proxies:
@@ -252,6 +253,14 @@ proxy-groups:
     type: url-test
     include-all: true
     filter: '(?i)(🇰🇷|\bKR(?:[-_ ]?\d+(?:[-_ ]?[A-Za-z]{2,})?)?\b|Korea|KOR|首尔|韩|韓|春川|Chuncheon|ICN)'
+    exclude-filter: '(?i)vl\.8109|Hug|公益|免费'
+    url: https://cp.cloudflare.com/generate_204
+    interval: 300
+    tolerance: 50
+  - name: 🇮🇳 印度节点
+    type: url-test
+    include-all: true
+    filter: '(?i)(🇮🇳|印度|孟买|新德里|\bIN[-_ ]?\d+\b|India|Mumbai|BOM|DEL)'
     exclude-filter: '(?i)vl\.8109|Hug|公益|免费'
     url: https://cp.cloudflare.com/generate_204
     interval: 300
